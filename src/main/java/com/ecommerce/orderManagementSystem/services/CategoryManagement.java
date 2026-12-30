@@ -55,9 +55,9 @@ public class CategoryManagement {
         categories.addAll(categoryRepository.findAll());
         for(Category category:categories)
         {
-            Category category1=categories.getFirst();
-            response.put(category1.getCategoryId(),category1.getCategory());
-            categories.removeFirst();
+
+            response.put(category.getCategoryId(),category.getCategory());
+
 
 
         }

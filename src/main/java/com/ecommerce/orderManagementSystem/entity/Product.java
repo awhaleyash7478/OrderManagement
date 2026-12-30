@@ -15,8 +15,7 @@ public class Product {
 private String productName;
     @NotBlank(message = "Brand cannot be blank")
  private String brand;
-@NotBlank(message = "Category cannot be blank")
-private String  categoryID;
+
 @NotBlank(message = "Description cannot be blank")
 private String description;
 @Positive(message = "Invalid purchase price")
@@ -24,12 +23,13 @@ private double purchaseprice;
 @Positive(message = "Invalid purchase price")
 
 private  double sellingprice;
+private String  categoryName;
 public enum ProductStatus
 {
     ACTIVE, INACTIVE, DISCONTINUED
 }
 @Enumerated(EnumType.STRING)
-ProductStatus status;
+ProductStatus status=ProductStatus.ACTIVE;
 @ManyToOne
     @JoinColumn(name = "category_id")
     private Category category;
